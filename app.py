@@ -2,6 +2,7 @@ import streamlit as st
 import tensorflow as tf
 import cv2
 import numpy as np
+import gdown
 
 from PIL import Image
 from textwrap import dedent
@@ -48,13 +49,26 @@ def mostrar_html(contenido):
 
 @st.cache_resource
 def cargar_modelo():
+    # Si el modelo no está disponible localmente, lo descarga desde Google Drive.
     if not RUTA_MODELO.exists():
-        st.error(
-            "No se encontró el modelo. Coloca "
-            "`best_convnext_tiny.keras` en la carpeta `models/` "
-            "o configura RETINAAI_MODEL_PATH."
-        )
-        st.stop()
+        RUTA_MODELO.parent.mkdir(parents=True, exist_ok=True)
+
+        ID_MODELO_DRIVE = "1JL-WA4eMQvqWw7a0ANs2IqXC57qhoIv4"
+
+        with st.spinner("Descargando el modelo ConvNeXtTiny. Esto puede tardar unos minutos..."):
+            archivo_descargado = gdown.download(
+                id=ID_MODELO_DRIVE,
+                output=str(RUTA_MODELO),
+                quiet=False
+            )
+
+        if archivo_descargado is None or not RUTA_MODELO.exists() or RUTA_MODELO.stat().st_size == 0:
+            st.error(
+                "No fue posible descargar el modelo desde Google Drive. "
+                "Verifica que el archivo esté compartido con acceso para "
+                "cualquier persona que tenga el enlace."
+            )
+            st.stop()
 
     return tf.keras.models.load_model(
         str(RUTA_MODELO),
