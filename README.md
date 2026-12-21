@@ -2,7 +2,7 @@
 
 **Clasificación de imágenes de fondo de ojo mediante aprendizaje profundo y ConvNeXtTiny.**
 
-< [Probar RetinaAI 2.0](https://retinaai-20-lpvfn5akor7ra22echzakm.streamlit.app/) >
+[**Probar RetinaAI 2.0 – Aplicación en línea**](https://retinaai-20-lpvfn5akor7ra22echzakm.streamlit.app/)
 
 RetinaAI 2.0 es un proyecto académico que explora la clasificación de imágenes retinianas en dos categorías de referibilidad relacionadas con glaucoma:
 
@@ -29,11 +29,27 @@ RetinaAI-2.0/
 ├── .gitignore
 ├── notebooks/
 │   └── Despliegue_Proyecto_Glaucoma_DM.ipynb
+├── imag_test/
+│   ├── RG/
+│   │   └── (imágenes de ejemplo)
+│   └── NRG/
+│       └── (imágenes de ejemplo)
 └── models/
     └── (modelo descargado automáticamente)
 ```
 
-El modelo entrenado se aloja externamente en Google Drive para evitar incluir archivos pesados en el repositorio.
+La carpeta `imag_test/` contiene imágenes de ejemplo organizadas en las categorías RG y NRG. Estos archivos permiten realizar pruebas de funcionamiento de la aplicación y explorar las predicciones del modelo.
+
+**Cómo utilizar las imágenes de prueba:**
+
+1. Clona o descarga el repositorio.
+2. Abre la carpeta `imag_test/`.
+3. Selecciona una imagen de cualquiera de las dos categorías.
+4. Entra a [RetinaAI 2.0](https://retinaai-20-lpvfn5akor7ra22echzakm.streamlit.app/).
+5. Selecciona la sección **Analizar imagen** y carga la imagen elegida.
+6. Explora las etapas de procesamiento y consulta el resultado de clasificación.
+
+Las imágenes de prueba son material de demostración y no constituyen una evaluación clínica independiente.
 
 ## Datos
 
@@ -45,7 +61,7 @@ El conjunto contiene imágenes de fondo de ojo organizadas en clases de glaucoma
 
 Consulta las condiciones de uso y licencia indicadas por el autor en Kaggle antes de redistribuir imágenes o el conjunto de datos.
 
-**Este repositorio no incluye las imágenes del dataset.**
+El repositorio incluye imágenes de ejemplo en `imag_test/`, pero no contiene el conjunto de datos completo.
 
 ## Metodología
 
@@ -136,13 +152,11 @@ El modelo se descarga automáticamente desde Google Drive si no se encuentra en 
 
 La aplicación está desplegada mediante **Streamlit Community Cloud**, conectada al repositorio de GitHub.
 
-El despliegue utiliza:
-
-- Repositorio: `danielmenesesDS/RetinaAI-2.0`
-- Rama: `main`
-- Archivo principal: `app.py`
-- Dependencias: `requirements.txt`
-- Almacenamiento del modelo: Google Drive.
+- **Repositorio:** `danielmenesesDS/RetinaAI-2.0`
+- **Rama:** `main`
+- **Archivo principal:** `app.py`
+- **Dependencias:** `requirements.txt`
+- **Almacenamiento del modelo:** Google Drive.
 
 **Aplicación:** https://retinaai-20-lpvfn5akor7ra22echzakm.streamlit.app/
 
