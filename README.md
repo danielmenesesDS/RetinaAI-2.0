@@ -3,7 +3,7 @@
 **Clasificación de imágenes de fondo de ojo mediante aprendizaje profundo y ConvNeXtTiny.**
 
 [**Probar RetinaAI 2.0 – Aplicación en línea**](https://retinaai-20-lpvfn5akor7ra22echzakm.streamlit.app/)
-**Descargar Imagenes en img_test/**
+**Descargar Imagenes https://drive.google.com/drive/folders/1d3pkeC6t0oEMNLof-4BSSTHwp0TC9hZm?usp=drive_link**
 
 RetinaAI 2.0 es un proyecto académico que explora la clasificación de imágenes retinianas en dos categorías de referibilidad relacionadas con glaucoma:
 
